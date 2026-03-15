@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Snake RL Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  </head>
+  <body>
+    <div class="page">
+      <header>
+        <h1>Snake Reinforcement Learning Dashboard</h1>
+        <p>Flask + DQN + live training metrics</p>
+      </header>
+
+      <section class="stats-grid">
+        <div class="card"><h3>Episode</h3><div id="episode">-</div></div>
+        <div class="card"><h3>Reward</h3><div id="reward">-</div></div>
+        <div class="card"><h3>Avg Reward (50)</h3><div id="avg_reward">-</div></div>
+        <div class="card"><h3>Score</h3><div id="score">-</div></div>
+        <div class="card"><h3>Loss</h3><div id="loss">-</div></div>
+        <div class="card"><h3>Epsilon</h3><div id="epsilon">-</div></div>
+        </section>
+        <section class="panel-grid">
+                <div class="panel">
+                <h2>Snake Board</h2>
+                <canvas id="board" width="400" height="400"></canvas>
+                </div>
+
+                <div class="panel">
+                <h2>Neural Network Snapshot</h2>
+                <canvas id="network" width="560" height="400"></canvas>
+                <p class="small">
+                    This simplified visualization shows sampled neuron activations/weights from the DQN.
+                </p>
+                </div>
+            </section>
+
+            <section class="panel-grid">
+                <div class="panel">
+                <h2>Reward Curve</h2>
+                <canvas id="rewardChart" width="560" height="260"></canvas>
+                </div>
+                <div class="panel">
+                <h2>Loss Curve</h2>
+                <canvas id="lossChart" width="560" height="260"></canvas>
+                </div>
+            </section>
+            <section class="panel-grid">
+                    <div class="panel">
+                    <h2>Exploration Rate</h2>
+                    <canvas id="epsilonChart" width="560" height="260"></canvas>
+                    </div>
+                    <div class="panel">
+                    <h2>Score Curve</h2>
+                    <canvas id="scoreChart" width="560" height="260"></canvas>
+                    </div>
+                </section>
+                </div>
+
+                <script src="{{ url_for('static', filename='dashboard.js') }}"></script>
+            </body>
+            </html>
